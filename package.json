@@ -11,7 +11,8 @@
   "scripts": {
     "test": "node tools/build.mjs && node --test tests/*.test.mjs",
     "build": "node tools/build.mjs",
-    "acceptance": "node tests/acceptance.mjs"
+    "acceptance": "node tests/acceptance.mjs",
+    "witness": "node tools/build.mjs && node tests/witness-acceptance.mjs"
   }
 }
 

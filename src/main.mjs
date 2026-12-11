@@ -8,12 +8,15 @@ import { inspectArtifact } from './probe/session.mjs';
 import { summary } from './archive/contract.mjs';
 import { compare } from './qualify/matrix.mjs';
 import { runFile, runMatrix, replay, inspect } from './qualify/service.mjs';
+import { runWitnessFile, showWitness } from './witness/service.mjs';
 import { GateError, need, int } from './common.mjs';
 
 const help = `供热量测驱动换版台
   node src/main.mjs image NAME
   node src/main.mjs run NAME --plan FILE --store DIR [--deadline N]
   node src/main.mjs matrix NAME NAME [NAME] --plan FILE --store DIR
+  node src/main.mjs witness --plan FILE --store DIR [--deadline N]
+  node src/main.mjs witness ID --store DIR [--call CALL]
   node src/main.mjs verify ID --store DIR
   node src/main.mjs inspect ID --store DIR [--scenario ID] [--request VERSION]
   node src/main.mjs compare ID ID --store DIR
@@ -30,6 +33,7 @@ const verbs = Object.freeze({
     image: { bounds: [1, 1], options: [] },
     run: { bounds: [1, 1], options: ['store', 'plan', 'deadline'], require: ['store', 'plan'] },
     matrix: { bounds: [2, 3], options: ['store', 'plan', 'deadline'], require: ['store', 'plan'] },
+    witness: { bounds: [0, 1], options: ['store', 'plan', 'call', 'deadline'], require: ['store'] },
     verify: { bounds: [1, 1], options: ['store'], require: ['store'] },
     inspect: { bounds: [1, 1], options: ['store', 'scenario', 'request'], require: ['store'] },
     compare: { bounds: [2, 2], options: ['store'], require: ['store'] },
@@ -69,8 +73,13 @@ function numberOption(value, low, high, explanation) {
 
 async function handle(action, values, positionals) {
     if (action === 'image') return inspectArtifact(positionals[0]);
-    const ledger = new Ledger(values.store);
     const settings = { timeoutMs: numberOption(values.deadline, 100, 5000, '探针时间') };
+    if (action === 'witness') {
+        if (positionals[0]) return showWitness(values.store, positionals[0], values.call);
+        need(values.plan, 'usage', '运行见证需要 --plan。');
+        return runWitnessFile(values.store, values.plan, settings);
+    }
+    const ledger = new Ledger(values.store);
     if (action === 'run') return runFile(ledger, positionals[0], values.plan, settings);
     if (action === 'matrix') return runMatrix(ledger, positionals, values.plan, settings);
     if (action === 'list') return ledger.list({ after: values.after, limit: numberOption(values.limit, 1, 50, '每页条目') });

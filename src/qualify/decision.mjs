@@ -53,6 +53,10 @@ function diagnose(row, image, input) {
     };
 }
 
+export function diagnoseRow(row, image, input) {
+    return diagnose(row, image, input);
+}
+
 function requiredBy(name) {
     return name === 'coexist' ? ['default', 'HEAT_1.0', 'HEAT_2.0'] : ['HEAT_1.0'];
 }

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { performance } from 'node:perf_hooks';
 import { cli } from './support.mjs';
+import { runWitnessAcceptance } from './witness-acceptance.mjs';
 
 const scenarios = {
     current: ['candidate','full','qualified'],
@@ -50,7 +51,9 @@ async function observe(dir, label) {
 const directory = await mkdtemp(join(tmpdir(), 'heat-accept-'));
 try {
     const selected = process.argv[2];
-    if (selected && Object.hasOwn(scenarios, selected)) await observe(directory, selected);
+    if (selected === 'witness') {
+        await runWitnessAcceptance();
+    } else if (selected && Object.hasOwn(scenarios, selected)) await observe(directory, selected);
     else {
         assert.ok(selected === undefined || selected === 'handoff' || selected === 'edge', '未知场景');
         if (selected === 'edge') {
@@ -98,6 +101,7 @@ try {
             console.log('OBSERVED ' + JSON.stringify({ choice: 'handoff',
                 changed: delta.inspection.key, denied: missing.inspection.code.missing,
                 thresholdCases: plan.newScenarios.length, imported: imported.registered.length, bytes: packed.bytes }));
+            await runWitnessAcceptance(directory);
         }
     }
 } finally {

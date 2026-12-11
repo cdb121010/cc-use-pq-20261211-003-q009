@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "name": "denial-write-witness",
+  "calls": [
+    {
+      "id": "drill-restore-over",
+      "artifact": "drill-restore",
+      "version": "default",
+      "count": 4001,
+      "spread": 8,
+      "gain": 120
+    },
+    {
+      "id": "drill-blind-over",
+      "artifact": "drill-blind",
+      "version": "default",
+      "count": 4001,
+      "spread": 8,
+      "gain": 120
+    },
+    {
+      "id": "legal-boost",
+      "artifact": "candidate",
+      "version": "default",
+      "count": 511,
+      "spread": 7,
+      "gain": 125
+    }
+  ]
+}

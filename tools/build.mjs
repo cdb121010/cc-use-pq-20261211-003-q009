@@ -30,7 +30,21 @@ try {
         await rename(target, join(output, basename(target)));
     }
     await rename(probe, join(output, 'probe'));
-    console.log(JSON.stringify({ build: basename(output), fixtures: names, path: dirname(output) }));
+    const witness = join(staging, 'witness');
+    execFileSync('cc', [...flags, pathTo('witness.c'), '-rdynamic', '-ldl', '-o', witness],
+        { stdio: 'inherit' });
+    await rename(witness, join(output, 'witness'));
+    const drills = [['drill-restore', 1], ['drill-blind', 2]];
+    for (const [name, kind] of drills) {
+        const target = join(staging, name + '.so');
+        execFileSync('cc', [...flags, '-fPIC', '-shared', '-Wl,--build-id=sha1',
+            '-Wl,--version-script=' + pathTo('dual.map'), '-Wl,-soname,heat-meter.so',
+            '-DDRILL_KIND=' + kind, pathTo('drill.c'), '-o', target], { stdio: 'inherit' });
+        await loadImage(target);
+        await rename(target, join(output, basename(target)));
+    }
+    console.log(JSON.stringify({ build: basename(output), fixtures: names, witness: 'witness',
+        drills: drills.map(([name]) => name), path: dirname(output) }));
 } finally {
     await rm(staging, { recursive: true, force: true });
 }
