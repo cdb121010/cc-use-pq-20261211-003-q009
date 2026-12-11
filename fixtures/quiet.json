@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "name": "quiet-sample",
+  "target": "coexist",
+  "cases": [
+    {
+      "id": "quiet",
+      "count": 0,
+      "spread": 12,
+      "gain": 100
+    },
+    {
+      "id": "morning",
+      "count": 55,
+      "spread": 3,
+      "gain": 100
+    }
+  ]
+}

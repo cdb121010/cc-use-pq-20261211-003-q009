@@ -1,0 +1,1 @@
+HEAT_1.0 { global: heat_read; local: *; };

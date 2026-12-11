@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "name": "winter-handoff",
+  "target": "coexist",
+  "cases": [
+    {
+      "id": "quiet",
+      "count": 0,
+      "spread": 12,
+      "gain": 100
+    },
+    {
+      "id": "morning",
+      "count": 55,
+      "spread": 3,
+      "gain": 100
+    },
+    {
+      "id": "boost",
+      "count": 511,
+      "spread": 7,
+      "gain": 125
+    },
+    {
+      "id": "edge",
+      "count": 4000,
+      "spread": 8,
+      "gain": 120
+    },
+    {
+      "id": "over",
+      "count": 4001,
+      "spread": 8,
+      "gain": 120
+    }
+  ]
+}
